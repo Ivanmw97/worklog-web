@@ -9,6 +9,7 @@ export class Preferences {
 
   readonly language = signal<Language>(read('language') === 'en' ? 'en' : 'es');
   readonly theme = signal<Theme>(read('theme') === 'light' ? 'light' : 'dark');
+  readonly rate = signal(Math.max(0, Number(read('rate')) || 0));
   readonly text = computed(() => translations[this.language()]);
 
   constructor() {
@@ -19,6 +20,7 @@ export class Preferences {
       root.style.colorScheme = this.theme();
       write('language', this.language());
       write('theme', this.theme());
+      write('rate', String(this.rate()));
     });
   }
 

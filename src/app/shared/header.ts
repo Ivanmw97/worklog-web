@@ -31,6 +31,7 @@ import { Preferences } from '../core/preferences';
     <nav class="flex gap-4 pt-3 text-sm">
       <a routerLink="/panel" routerLinkActive="text-indigo-500">{{ preferences.text().panel }}</a>
       <a routerLink="/informe" routerLinkActive="text-indigo-500">{{ preferences.text().report }}</a>
+      <a routerLink="/ajustes" routerLinkActive="text-indigo-500">{{ preferences.text().settings }}</a>
     </nav>
   `,
 })

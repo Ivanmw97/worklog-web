@@ -51,6 +51,9 @@ import { filterEntries, sumHours } from '../../core/stats';
       </tbody>
     </table>
     <p class="mt-4 text-right font-semibold">{{ t.total }}: {{ total().toFixed(2) }} h</p>
+    @if (preferences.rate()) {
+      <p class="text-right">{{ t.amount }}: {{ (total() * preferences.rate()).toFixed(2) }} €</p>
+    }
     <button
       type="button"
       class="mt-4 rounded-md bg-indigo-600 px-4 py-2 text-white disabled:opacity-50 print:hidden"
