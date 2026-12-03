@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CsvError, parseCsv } from '../../core/csv/parse-csv';
+import { demoEntries } from '../../core/demo';
 import { EntryStore } from '../../core/entry-store';
 import { Preferences } from '../../core/preferences';
 
@@ -16,6 +17,9 @@ import { Preferences } from '../../core/preferences';
       <input #input type="file" accept=".csv,text/csv" hidden (change)="onSelect(input)" />
       <button type="button" class="rounded-md bg-indigo-600 px-4 py-2 text-white" (click)="input.click()">
         {{ t.chooseFile }}
+      </button>
+      <button type="button" class="ml-2 rounded-md px-4 py-2 text-indigo-500" (click)="loadDemo()">
+        {{ t.loadDemo }}
       </button>
     </section>
     @if (error(); as failure) {
@@ -41,6 +45,14 @@ export class ImportPage {
   protected onDrop(event: DragEvent): void {
     event.preventDefault();
     void this.load(event.dataTransfer?.files[0]);
+  }
+
+  protected async loadDemo(): Promise<void> {
+    if (this.store.entries().length && !confirm(this.preferences.text().confirmDemo)) {
+      return;
+    }
+    this.store.replace(demoEntries);
+    await this.router.navigateByUrl('/panel');
   }
 
   private async load(file: File | undefined): Promise<void> {

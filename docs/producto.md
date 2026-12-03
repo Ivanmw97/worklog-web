@@ -10,3 +10,6 @@
 ## Después
 - v2: más gráficos, informe imprimible o PDF, demo con datos inventados.
 - v3: backend y sincronización, solo si hace falta.
+
+## Pantallas añadidas
+- Detalle de proyecto, informe imprimible, ajustes y demo.
