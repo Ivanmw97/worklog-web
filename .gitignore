@@ -1,0 +1,43 @@
+# Dependencias
+/node_modules
+
+# Compilación y cachés
+/dist
+/tmp
+/out-tsc
+/bazel-out
+/.angular/cache
+.angular/
+.sass-cache/
+*.tsbuildinfo
+
+# Tests
+/coverage
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log
+
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datos reales exportados
+*.csv
+
+# Editores
+/.idea
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.claude/settings.local.json
+
+# Sistema
+.DS_Store
+Thumbs.db
