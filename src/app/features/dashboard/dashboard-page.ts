@@ -13,11 +13,13 @@ import {
   weekStart,
 } from '../../core/stats';
 import { EmptyState } from '../../shared/empty-state';
+import { PeriodFilter } from '../../shared/period-filter';
+import { Select } from '../../shared/select';
 import { WeeklyChart } from '../../shared/weekly-chart';
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [EmptyState, RouterLink, WeeklyChart],
+  imports: [Select, PeriodFilter, EmptyState, RouterLink, WeeklyChart],
   template: `
     @let t = preferences.text();
     <div class="mx-auto flex max-w-5xl flex-col gap-5">
@@ -28,20 +30,8 @@ import { WeeklyChart } from '../../shared/weekly-chart';
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h1>{{ t.panel }}</h1>
         <div class="flex flex-wrap items-center gap-2">
-          <select #projectSelect [attr.aria-label]="t.project" class="control" (change)="project.set(projectSelect.value)">
-            <option value="">{{ t.allProjects }}</option>
-            @for (name of projects(); track name) {
-              <option [value]="name" [selected]="name === project()">{{ name }}</option>
-            }
-          </select>
-          <label class="flex items-center gap-2">
-            {{ t.from }}
-            <input #fromInput type="date" [value]="from()" class="control" (change)="from.set(fromInput.value)" />
-          </label>
-          <label class="flex items-center gap-2">
-            {{ t.to }}
-            <input #toInput type="date" [value]="to()" class="control" (change)="to.set(toInput.value)" />
-          </label>
+          <app-select [label]="t.project" [options]="projectOptions()" [(value)]="project" />
+          <app-period-filter [(from)]="from" [(to)]="to" />
           <a routerLink="/" class="btn">{{ t.import }}</a>
         </div>
       </div>
@@ -126,6 +116,10 @@ export class DashboardPage {
   protected readonly projects = computed(() =>
     [...new Set(this.store.entries().map((entry) => entry.project))].sort(),
   );
+  protected readonly projectOptions = computed(() => [
+    { value: '', label: this.preferences.text().allProjects },
+    ...this.projects().map((name) => ({ value: name, label: name, color: this.color(name) })),
+  ]);
   protected readonly filtered = computed(() =>
     filterEntries(this.store.entries(), {
       project: this.project(),

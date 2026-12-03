@@ -4,15 +4,18 @@ import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { EntryStore } from '../../core/entry-store';
 import { Preferences } from '../../core/preferences';
 import { MAX_LOGO_BYTES, readAsDataUrl } from '../../core/logo';
-import { filterEntries } from '../../core/stats';
+import { filterEntries, projectColor } from '../../core/stats';
 import { EmptyState } from '../../shared/empty-state';
+import { PeriodFilter } from '../../shared/period-filter';
+import { Segmented } from '../../shared/segmented';
+import { Select } from '../../shared/select';
 import { ReportDocument } from './report-document';
 import { buildReport, formatHours } from './report-model';
 import { ReportOptions, persistOptions, restoreOptions } from '../../core/report-options';
 
 @Component({
   selector: 'app-report-page',
-  imports: [ReactiveFormsModule, ReportDocument, EmptyState],
+  imports: [ReactiveFormsModule, ReportDocument, EmptyState, Select, Segmented, PeriodFilter],
   host: { class: 'block' },
   styles: `
     .field {
@@ -48,24 +51,11 @@ import { ReportOptions, persistOptions, restoreOptions } from '../../core/report
             </button>
           }
         </div>
-        <label class="field">
+        <div class="field">
           {{ t.project }}
-          <select #projectSelect (change)="selected.set(projectSelect.value)">
-            @for (name of projects(); track name) {
-              <option [value]="name" [selected]="name === project()">{{ name }}</option>
-            }
-          </select>
-        </label>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="field">
-            {{ t.from }}
-            <input #fromInput type="date" [value]="from()" (change)="from.set(fromInput.value)" />
-          </label>
-          <label class="field">
-            {{ t.to }}
-            <input #toInput type="date" [value]="to()" (change)="to.set(toInput.value)" />
-          </label>
+          <app-select [label]="t.project" [options]="projectOptions()" [value]="project()" (valueChange)="selected.set($event)" />
         </div>
+        <app-period-filter [(from)]="from" [(to)]="to" />
         <div class="flex flex-wrap gap-1 border-b border-line">
           @for (item of tabs; track item) {
             <button type="button" class="min-h-11 px-2" [class.text-acc]="tab() === item" [class.font-semibold]="tab() === item" [attr.aria-pressed]="tab() === item" (click)="tab.set(item)">
@@ -77,13 +67,10 @@ import { ReportOptions, persistOptions, restoreOptions } from '../../core/report
           @if (tab() === 'content') {
         <div class="grid gap-4">
           <label><input type="checkbox" formControlName="showCommits" /> {{ t.showCommits }}</label>
-          <label class="field">
+          <div class="field">
             {{ t.detail }}
-            <select formControlName="detail">
-              <option value="entries">{{ t.byEntry }}</option>
-              <option value="activities">{{ t.byActivity }}</option>
-            </select>
-          </label>
+            <app-segmented [label]="t.detail" [options]="[{ value: 'entries', label: t.byEntry }, { value: 'activities', label: t.byActivity }]" [value]="options().detail" (picked)="setDetail($event)" />
+          </div>
         </div>
           }
           @if (tab() === 'clientAmounts') {
@@ -102,13 +89,10 @@ import { ReportOptions, persistOptions, restoreOptions } from '../../core/report
           }
           @if (tab() === 'appearance') {
         <div class="grid gap-4">
-          <label class="field">
+          <div class="field">
             {{ t.template }}
-            <select formControlName="template">
-              <option value="simple">{{ t.simple }}</option>
-              <option value="classic">{{ t.classic }}</option>
-            </select>
-          </label>
+            <app-segmented [label]="t.template" [options]="[{ value: 'simple', label: t.simple }, { value: 'classic', label: t.classic }]" [value]="options().template" (picked)="setTemplate($event)" />
+          </div>
           <label class="field">{{ t.color }} <input type="color" formControlName="color" /></label>
           <label><input type="checkbox" formControlName="showIssueDate" /> {{ t.showIssueDate }}</label>
           <label><input type="checkbox" formControlName="showRate" /> {{ t.showRate }}</label>
@@ -163,6 +147,13 @@ export class ReportPage {
   protected readonly projects = computed(() =>
     [...new Set(this.store.entries().map((entry) => entry.project))].sort(),
   );
+  protected readonly projectOptions = computed(() =>
+    this.projects().map((name) => ({
+      value: name,
+      label: name,
+      color: projectColor(this.store.entries(), name),
+    })),
+  );
   // Una proforma es de un solo proyecto, como en Worklog.
   protected readonly project = computed(() =>
     this.projects().includes(this.selected()) ? this.selected() : (this.projects()[0] ?? ''),
@@ -192,6 +183,14 @@ export class ReportPage {
     this.form.valueChanges
       .pipe(takeUntilDestroyed())
       .subscribe(() => persistOptions(this.form.getRawValue()));
+  }
+
+  protected setDetail(value: string): void {
+    this.form.controls.detail.setValue(value as ReportOptions['detail']);
+  }
+
+  protected setTemplate(value: string): void {
+    this.form.controls.template.setValue(value as ReportOptions['template']);
   }
 
   protected setRate(value: number): void {

@@ -91,6 +91,10 @@ const es = {
   restored: 'Copia restaurada',
   about: 'Acerca de',
   macApp: 'Worklog para Mac',
+  all: 'Todo',
+  thisMonth: 'Este mes',
+  lastMonth: 'Mes pasado',
+  custom: 'Personalizado',
 };
 
 export type Translations = typeof es;
@@ -188,6 +192,10 @@ const en: Translations = {
   restored: 'Backup restored',
   about: 'About',
   macApp: 'Worklog for Mac',
+  all: 'All',
+  thisMonth: 'This month',
+  lastMonth: 'Last month',
+  custom: 'Custom',
 };
 
 export const translations = { es, en };

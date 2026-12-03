@@ -8,10 +8,11 @@ import { MAX_LOGO_BYTES, readAsDataUrl } from '../../core/logo';
 import { Preferences, Theme } from '../../core/preferences';
 import { ReportOptions, defaultOptions, persistOptions, restoreOptions } from '../../core/report-options';
 import { Language } from '../../core/translations';
+import { Segmented } from '../../shared/segmented';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, Segmented],
   template: `
     @let t = preferences.text();
     <div class="mx-auto flex max-w-2xl flex-col gap-5">
@@ -19,21 +20,14 @@ import { Language } from '../../core/translations';
 
       <section class="card grid gap-4 p-6">
         <h2 class="font-display text-xl font-semibold">{{ t.general }}</h2>
-        <label class="grid gap-1">
+        <div class="grid gap-1">
           {{ t.languageLabel }}
-          <select #lang class="control" (change)="setLanguage(lang.value)">
-            <option value="es" [selected]="preferences.language() === 'es'">Español</option>
-            <option value="en" [selected]="preferences.language() === 'en'">English</option>
-          </select>
-        </label>
-        <label class="grid gap-1">
+          <app-segmented [label]="t.languageLabel" [options]="[{ value: 'es', label: 'Español' }, { value: 'en', label: 'English' }]" [value]="preferences.language()" (picked)="setLanguage($event)" />
+        </div>
+        <div class="grid gap-1">
           {{ t.themeLabel }}
-          <select #theme class="control" (change)="setTheme(theme.value)">
-            <option value="system" [selected]="preferences.theme() === 'system'">{{ t.system }}</option>
-            <option value="dark" [selected]="preferences.theme() === 'dark'">{{ t.dark }}</option>
-            <option value="light" [selected]="preferences.theme() === 'light'">{{ t.light }}</option>
-          </select>
-        </label>
+          <app-segmented [label]="t.themeLabel" [options]="[{ value: 'system', label: t.system }, { value: 'dark', label: t.dark }, { value: 'light', label: t.light }]" [value]="preferences.theme()" (picked)="setTheme($event)" />
+        </div>
         <label class="grid gap-1">
           {{ t.rateLabel }}
           <input type="number" min="0" step="0.01" [formControl]="rate" class="control" />
