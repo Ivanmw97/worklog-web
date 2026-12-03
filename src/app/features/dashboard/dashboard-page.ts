@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { EntryStore } from '../../core/entry-store';
 import { Preferences } from '../../core/preferences';
 
 @Component({
@@ -35,13 +36,35 @@ import { Preferences } from '../../core/preferences';
           <th class="text-right">{{ t.hours }}</th>
         </tr>
       </thead>
+      <tbody>
+        @for (entry of store.entries(); track $index) {
+          <tr class="border-t border-zinc-200 align-top dark:border-zinc-800">
+            <td class="py-2 pr-2 whitespace-nowrap">{{ entry.date ?? '–' }}</td>
+            <td class="pr-2">{{ entry.project }}</td>
+            <td class="pr-2 break-words">{{ entry.description }}</td>
+            <td class="text-right">{{ entry.hours.toFixed(2) }}</td>
+          </tr>
+        }
+      </tbody>
     </table>
     <div class="mt-6 flex gap-2">
       <a routerLink="/" class="rounded-md bg-indigo-600 px-4 py-2 text-white">{{ t.import }}</a>
-      <button type="button" disabled class="rounded-md px-4 py-2 disabled:opacity-50">{{ t.delete }}</button>
+      <button
+        type="button"
+        class="rounded-md px-4 py-2 disabled:opacity-50"
+        [disabled]="!store.entries().length"
+        (click)="remove()"
+      >{{ t.delete }}</button>
     </div>
   `,
 })
 export class DashboardPage {
   protected readonly preferences = inject(Preferences);
+  protected readonly store = inject(EntryStore);
+
+  protected remove(): void {
+    if (confirm(this.preferences.text().confirmDelete)) {
+      this.store.clear();
+    }
+  }
 }

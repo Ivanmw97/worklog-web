@@ -15,6 +15,9 @@ const es = {
   hours: 'Horas',
   import: 'Importar',
   delete: 'Borrar',
+  invalidRow: 'El CSV no es válido en la fila',
+  readError: 'No se pudo leer el archivo',
+  confirmDelete: '¿Borrar los datos importados?',
 };
 
 export type Translations = typeof es;
@@ -36,6 +39,9 @@ const en: Translations = {
   hours: 'Hours',
   import: 'Import',
   delete: 'Delete',
+  invalidRow: 'The CSV is not valid at row',
+  readError: 'The file could not be read',
+  confirmDelete: 'Delete the imported data?',
 };
 
 export const translations = { es, en };
