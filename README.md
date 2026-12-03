@@ -7,7 +7,7 @@
 
 <p><b>Español</b> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
 
-<p><a href="#funciones">Funciones</a> &nbsp;·&nbsp; <a href="#privacidad">Privacidad</a> &nbsp;·&nbsp; <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp; <a href="#desarrollo">Desarrollo</a> &nbsp;·&nbsp; <a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Versión 0.1.0</a></p>
+<p><a href="#funciones">Funciones</a> &nbsp;·&nbsp; <a href="#privacidad">Privacidad</a> &nbsp;·&nbsp; <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp; <a href="#desarrollo">Desarrollo</a> &nbsp;·&nbsp; <a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Versión 0.1.1</a></p>
 
 <br>
 
