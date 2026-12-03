@@ -3,16 +3,16 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { EntryStore } from '../../core/entry-store';
 import { Preferences } from '../../core/preferences';
+import { MAX_LOGO_BYTES, readAsDataUrl } from '../../core/logo';
 import { filterEntries } from '../../core/stats';
+import { EmptyState } from '../../shared/empty-state';
 import { ReportDocument } from './report-document';
 import { buildReport, formatHours } from './report-model';
-import { ReportOptions, persistOptions, restoreOptions } from './report-options';
-
-const MAX_LOGO_BYTES = 500_000;
+import { ReportOptions, persistOptions, restoreOptions } from '../../core/report-options';
 
 @Component({
   selector: 'app-report-page',
-  imports: [ReactiveFormsModule, ReportDocument],
+  imports: [ReactiveFormsModule, ReportDocument, EmptyState],
   host: { class: 'block' },
   styles: `
     .field {
@@ -32,6 +32,12 @@ const MAX_LOGO_BYTES = 500_000;
   `,
   template: `
     @let t = preferences.text();
+    @if (!projects().length) {
+      <div class="mx-auto flex max-w-3xl flex-col gap-4">
+        <h1>{{ t.report }}</h1>
+        <app-empty-state />
+      </div>
+    } @else {
     <div class="flex flex-col gap-8 xl:flex-row xl:items-start print:block">
       <section class="flex flex-col gap-4 text-sm xl:w-80 xl:shrink-0 print:hidden">
         <h1>{{ t.report }}</h1>
@@ -53,11 +59,11 @@ const MAX_LOGO_BYTES = 500_000;
         <div class="grid grid-cols-2 gap-2">
           <label class="field">
             {{ t.from }}
-            <input #fromInput type="date" (change)="from.set(fromInput.value)" />
+            <input #fromInput type="date" [value]="from()" (change)="from.set(fromInput.value)" />
           </label>
           <label class="field">
             {{ t.to }}
-            <input #toInput type="date" (change)="to.set(toInput.value)" />
+            <input #toInput type="date" [value]="to()" (change)="to.set(toInput.value)" />
           </label>
         </div>
         <div class="flex flex-wrap gap-1 border-b border-line">
@@ -124,9 +130,17 @@ const MAX_LOGO_BYTES = 500_000;
         <button type="button" class="btn" [disabled]="!report().lines.length" (click)="print()">{{ t.print }}</button>
       </section>
       <div class="min-w-0 flex-1 overflow-x-auto print:overflow-visible">
-        <app-report-document class="mx-auto max-w-2xl" [report]="report()" [options]="options()" [project]="project()" [period]="period()" [rate]="preferences.rate()" />
+        @if (report().lines.length) {
+          <app-report-document class="mx-auto max-w-2xl" [report]="report()" [options]="options()" [project]="project()" [period]="period()" [rate]="preferences.rate()" />
+        } @else {
+          <section class="card flex flex-col items-center gap-3 px-6 py-16 text-center print:hidden">
+            <p>{{ t.noResults }}</p>
+            <button type="button" class="btn" (click)="clearDates()">{{ t.clearFilters }}</button>
+          </section>
+        }
       </div>
     </div>
+    }
   `,
 })
 export class ReportPage {
@@ -194,9 +208,12 @@ export class ReportPage {
     if (this.logoTooBig()) {
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => this.form.controls.logo.setValue(String(reader.result));
-    reader.readAsDataURL(file);
+    void readAsDataUrl(file).then((logo) => this.form.controls.logo.setValue(logo));
+  }
+
+  protected clearDates(): void {
+    this.from.set('');
+    this.to.set('');
   }
 
   protected print(): void {

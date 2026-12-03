@@ -12,6 +12,12 @@ import { WeeklyChart } from '../../shared/weekly-chart';
     @let t = preferences.text();
     <div class="mx-auto flex max-w-5xl flex-col gap-5">
       <a routerLink="/panel" class="text-sm text-acc">← {{ t.panel }}</a>
+      @if (!entries().length) {
+        <section class="card flex flex-col items-center gap-3 px-6 py-16 text-center">
+          <p>{{ t.projectNotFound }}</p>
+          <a routerLink="/panel" class="btn">{{ t.backToPanel }}</a>
+        </section>
+      } @else {
       <div>
         <h1>{{ name() }}</h1>
         <p class="text-mute">{{ t.total }}: {{ total().toFixed(2) }} h</p>
@@ -27,6 +33,7 @@ import { WeeklyChart } from '../../shared/weekly-chart';
           }
         </ul>
       </section>
+      }
     </div>
   `,
 })

@@ -12,14 +12,19 @@ import {
   weekHours,
   weekStart,
 } from '../../core/stats';
+import { EmptyState } from '../../shared/empty-state';
 import { WeeklyChart } from '../../shared/weekly-chart';
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [RouterLink, WeeklyChart],
+  imports: [EmptyState, RouterLink, WeeklyChart],
   template: `
     @let t = preferences.text();
     <div class="mx-auto flex max-w-5xl flex-col gap-5">
+      @if (!store.entries().length) {
+        <h1>{{ t.panel }}</h1>
+        <app-empty-state />
+      } @else {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h1>{{ t.panel }}</h1>
         <div class="flex flex-wrap items-center gap-2">
@@ -31,16 +36,22 @@ import { WeeklyChart } from '../../shared/weekly-chart';
           </select>
           <label class="flex items-center gap-2">
             {{ t.from }}
-            <input #fromInput type="date" class="control" (change)="from.set(fromInput.value)" />
+            <input #fromInput type="date" [value]="from()" class="control" (change)="from.set(fromInput.value)" />
           </label>
           <label class="flex items-center gap-2">
             {{ t.to }}
-            <input #toInput type="date" class="control" (change)="to.set(toInput.value)" />
+            <input #toInput type="date" [value]="to()" class="control" (change)="to.set(toInput.value)" />
           </label>
           <a routerLink="/" class="btn">{{ t.import }}</a>
         </div>
       </div>
 
+      @if (!filtered().length) {
+        <section class="card flex flex-col items-center gap-3 px-6 py-16 text-center">
+          <p>{{ t.noResults }}</p>
+          <button type="button" class="btn" (click)="clearFilters()">{{ t.clearFilters }}</button>
+        </section>
+      } @else {
       <section class="card flex flex-wrap gap-8 p-6">
         <div class="flex flex-[1_1_12rem] flex-col gap-5">
           <div>
@@ -95,9 +106,12 @@ import { WeeklyChart } from '../../shared/weekly-chart';
         </table>
       </section>
 
+      }
+
       <button type="button" class="btn-quiet self-start text-mute" [disabled]="!store.entries().length" (click)="remove()">
         {{ t.delete }}
       </button>
+      }
     </div>
   `,
 })
@@ -136,6 +150,12 @@ export class DashboardPage {
 
   protected color(project: string): string {
     return projectColor(this.store.entries(), project);
+  }
+
+  protected clearFilters(): void {
+    this.project.set('');
+    this.from.set('');
+    this.to.set('');
   }
 
   protected remove(): void {
