@@ -13,5 +13,9 @@ export const routes: Routes = [
     path: 'proyecto/:name',
     loadComponent: () => import('./features/project/project-page').then((m) => m.ProjectPage),
   },
+  {
+    path: 'informe',
+    loadComponent: () => import('./features/report/report-page').then((m) => m.ReportPage),
+  },
   { path: '**', redirectTo: '' },
 ];

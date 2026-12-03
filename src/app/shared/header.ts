@@ -1,11 +1,14 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Preferences } from '../core/preferences';
 
 @Component({
   selector: 'app-header',
+  imports: [RouterLink, RouterLinkActive],
+  host: { class: 'block print:hidden' },
   template: `
     <header class="flex items-center justify-between border-b border-zinc-200 py-4 dark:border-zinc-800">
-      <span class="font-semibold">Worklog <span class="text-indigo-500">Web</span></span>
+      <a routerLink="/" class="font-semibold">Worklog <span class="text-indigo-500">Web</span></a>
       <div class="flex gap-2">
         <button
           type="button"
@@ -25,6 +28,10 @@ import { Preferences } from '../core/preferences';
         </button>
       </div>
     </header>
+    <nav class="flex gap-4 pt-3 text-sm">
+      <a routerLink="/panel" routerLinkActive="text-indigo-500">{{ preferences.text().panel }}</a>
+      <a routerLink="/informe" routerLinkActive="text-indigo-500">{{ preferences.text().report }}</a>
+    </nav>
   `,
 })
 export class Header {
