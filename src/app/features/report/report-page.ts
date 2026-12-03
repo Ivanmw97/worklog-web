@@ -42,7 +42,7 @@ import { ReportOptions, persistOptions, restoreOptions } from '../../core/report
       </div>
     } @else {
     <div class="flex flex-col gap-8 xl:flex-row xl:items-start print:block">
-      <section class="flex flex-col gap-4 text-sm xl:w-80 xl:shrink-0 print:hidden">
+      <section class="flex flex-col gap-4 text-sm xl:w-96 xl:shrink-0 print:hidden">
         <h1>{{ t.report }}</h1>
         <div class="card flex gap-1 p-1">
           @for (kind of [true, false]; track kind) {
