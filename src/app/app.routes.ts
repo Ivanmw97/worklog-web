@@ -1,3 +1,13 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    loadComponent: () => import('./features/import/import-page').then((m) => m.ImportPage),
+  },
+  {
+    path: 'panel',
+    loadComponent: () => import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
+  },
+  { path: '**', redirectTo: '' },
+];
