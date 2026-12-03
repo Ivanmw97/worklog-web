@@ -17,3 +17,7 @@ html {
     color-scheme: light !important;
   }
 }
+
+@page {
+  margin: 16mm;
+}

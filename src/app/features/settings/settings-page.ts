@@ -27,7 +27,7 @@ import { Language } from '../../core/translations';
         </select>
       </label>
       <label class="grid gap-1">
-        {{ t.rate }}
+        {{ t.rateLabel }}
         <input type="number" min="0" step="0.01" [formControl]="rate" class="rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700" />
       </label>
       <button type="button" class="justify-self-start rounded-md px-4 py-2 text-red-500 disabled:opacity-50" [disabled]="!store.entries().length" (click)="remove()">
