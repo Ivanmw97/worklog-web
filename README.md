@@ -7,7 +7,7 @@
 
 <p><b>Español</b> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
 
-<p><a href="#funciones">Funciones</a> &nbsp;·&nbsp; <a href="#privacidad">Privacidad</a> &nbsp;·&nbsp; <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp; <a href="#desarrollo">Desarrollo</a> &nbsp;·&nbsp; <a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Versión 0.1.1</a></p>
+<p><a href="#funciones">Funciones</a> &nbsp;·&nbsp; <a href="#privacidad">Privacidad</a> &nbsp;·&nbsp; <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp; <a href="#desarrollo">Desarrollo</a> &nbsp;·&nbsp; <a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Versión 0.2.0</a></p>
 
 <br>
 
@@ -49,7 +49,7 @@ La proforma **no es una factura**.
 Tus datos se quedan en tu navegador.
 
 - No hay backend: el CSV se lee en el propio navegador y no se sube a ningún sitio.
-- Las entradas y los ajustes se guardan en `localStorage`.
+- Las entradas y los ajustes se guardan en `localStorage`, y puedes exportar una copia desde Ajustes.
 - Las fuentes van incluidas en la app.
 
 ## Arquitectura
