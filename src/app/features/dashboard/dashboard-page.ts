@@ -9,12 +9,12 @@ import {
   sumHours,
   weekHours,
   weekStart,
-  weeklySeries,
 } from '../../core/stats';
+import { WeeklyChart } from '../../shared/weekly-chart';
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [RouterLink],
+  imports: [RouterLink, WeeklyChart],
   template: `
     @let t = preferences.text();
     <div class="mt-6 flex flex-wrap gap-2">
@@ -56,18 +56,7 @@ import {
         </div>
       }
     </dl>
-    <section class="mt-4 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-      <h2 class="text-sm text-zinc-500">{{ t.weeklyHours }}</h2>
-      <ol class="mt-3 flex h-32 gap-2">
-        @for (week of series(); track week.start) {
-          <li class="flex flex-1 flex-col items-center justify-end gap-1 text-xs" [title]="week.start">
-            <span>{{ week.hours ? week.hours.toFixed(1) : '' }}</span>
-            <div class="w-full rounded-t bg-indigo-500" [style.height.%]="(week.hours / peak()) * 70"></div>
-            <span class="text-zinc-500">{{ week.start.slice(8) }}/{{ week.start.slice(5, 7) }}</span>
-          </li>
-        }
-      </ol>
-    </section>
+    <app-weekly-chart class="mt-4" [entries]="filtered()" />
     <table class="mt-4 w-full text-left text-sm">
       <thead class="text-zinc-500">
         <tr>
@@ -81,7 +70,11 @@ import {
         @for (entry of filtered(); track $index) {
           <tr class="border-t border-zinc-200 align-top dark:border-zinc-800">
             <td class="py-2 pr-2 whitespace-nowrap">{{ entry.date ?? '–' }}</td>
-            <td class="pr-2">{{ entry.project }}</td>
+            <td class="pr-2">
+              <a class="text-indigo-500 hover:underline" [routerLink]="['/proyecto', entry.project]">{{
+                entry.project
+              }}</a>
+            </td>
             <td class="pr-2 break-words">{{ entry.description }}</td>
             <td class="text-right">{{ entry.hours.toFixed(2) }}</td>
           </tr>
@@ -127,8 +120,6 @@ export class DashboardPage {
       { label: text.total, hours: sumHours(entries) },
     ];
   });
-  protected readonly series = computed(() => weeklySeries(this.filtered()));
-  protected readonly peak = computed(() => Math.max(1, ...this.series().map((week) => week.hours)));
 
   protected remove(): void {
     if (confirm(this.preferences.text().confirmDelete)) {

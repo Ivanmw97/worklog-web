@@ -9,5 +9,9 @@ export const routes: Routes = [
     path: 'panel',
     loadComponent: () => import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
   },
+  {
+    path: 'proyecto/:name',
+    loadComponent: () => import('./features/project/project-page').then((m) => m.ProjectPage),
+  },
   { path: '**', redirectTo: '' },
 ];
