@@ -1,3 +1,93 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/figtree';
+
+:root {
+  --bg: #f3f4f8;
+  --card: #ffffff;
+  --ink: #181826;
+  --mute: #565669;
+  --line: #dedfe8;
+  --acc: #3c38a0;
+  --onacc: #ffffff;
+  --series-1: #3c38a0;
+  --series-2: #b4690e;
+  --series-3: #0f766e;
+  --series-4: #be185d;
+  --series-5: #0369a1;
+  --series-6: #4d7c0f;
+}
+
+/* Solo en pantalla: el papel se imprime siempre en claro. */
+@media screen {
+  .dark {
+    --bg: #12121a;
+    --card: #1c1c27;
+    --ink: #f3f3f8;
+    --mute: #a9a9bd;
+    --line: #2e2e3d;
+    --acc: #9a96ff;
+    --onacc: #12121a;
+    --series-1: #9a96ff;
+    --series-2: #e8b266;
+    --series-3: #5eead4;
+    --series-4: #f9a8d4;
+    --series-5: #7dd3fc;
+    --series-6: #bef264;
+  }
+}
+
+@theme inline {
+  --color-app: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-onacc: var(--onacc);
+  --font-sans: 'Figtree Variable', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-app text-ink antialiased;
+  }
+
+  h1 {
+    @apply font-display text-3xl font-bold;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+  }
+
+  .control {
+    @apply min-h-11 rounded-lg border border-line bg-card px-3;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-acc px-5 font-semibold text-onacc disabled:opacity-50;
+  }
+
+  .btn-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg px-4 disabled:opacity-50;
+  }
+}
+
+@media print {
+  html {
+    color-scheme: light !important;
+    background: white;
+  }
+}
+
+@page {
+  margin: 16mm;
+}

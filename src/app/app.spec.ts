@@ -1,24 +1,26 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { Preferences } from './core/preferences';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    })
-      .compileComponents();
-  });
+  beforeEach(() => TestBed.configureTestingModule({ providers: [provideRouter([])] }));
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it('should render title', async () => {
+  it('shows the product name', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, worklog-web');
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Worklog Web');
+  });
+
+  it('toggles language and theme', () => {
+    const preferences = TestBed.inject(Preferences);
+    const language = preferences.language();
+    const theme = preferences.theme();
+
+    preferences.toggleLanguage();
+    preferences.toggleTheme();
+
+    expect(preferences.language()).not.toBe(language);
+    expect(preferences.theme()).not.toBe(theme);
   });
 });

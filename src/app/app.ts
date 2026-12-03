@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Header } from './shared/header';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Header],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  template: `
+    <div class="flex min-h-screen flex-col md:flex-row print:block">
+      <app-header />
+      <main class="min-w-0 flex-1 p-4 md:p-8 print:p-0"><router-outlet /></main>
+    </div>
+  `,
 })
-export class App {
-  protected readonly title = signal('worklog-web');
-}
+export class App {}
