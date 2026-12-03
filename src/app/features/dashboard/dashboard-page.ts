@@ -12,35 +12,36 @@ import {
   weekHours,
   weekStart,
 } from '../../core/stats';
+import { EmptyState } from '../../shared/empty-state';
+import { PeriodFilter } from '../../shared/period-filter';
+import { Select } from '../../shared/select';
 import { WeeklyChart } from '../../shared/weekly-chart';
 
 @Component({
   selector: 'app-dashboard-page',
-  imports: [RouterLink, WeeklyChart],
+  imports: [Select, PeriodFilter, EmptyState, RouterLink, WeeklyChart],
   template: `
     @let t = preferences.text();
     <div class="mx-auto flex max-w-5xl flex-col gap-5">
+      @if (!store.entries().length) {
+        <h1>{{ t.panel }}</h1>
+        <app-empty-state />
+      } @else {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h1>{{ t.panel }}</h1>
         <div class="flex flex-wrap items-center gap-2">
-          <select #projectSelect [attr.aria-label]="t.project" class="control" (change)="project.set(projectSelect.value)">
-            <option value="">{{ t.allProjects }}</option>
-            @for (name of projects(); track name) {
-              <option [value]="name" [selected]="name === project()">{{ name }}</option>
-            }
-          </select>
-          <label class="flex items-center gap-2">
-            {{ t.from }}
-            <input #fromInput type="date" class="control" (change)="from.set(fromInput.value)" />
-          </label>
-          <label class="flex items-center gap-2">
-            {{ t.to }}
-            <input #toInput type="date" class="control" (change)="to.set(toInput.value)" />
-          </label>
+          <app-select [label]="t.project" [options]="projectOptions()" [(value)]="project" />
+          <app-period-filter [(from)]="from" [(to)]="to" />
           <a routerLink="/" class="btn">{{ t.import }}</a>
         </div>
       </div>
 
+      @if (!filtered().length) {
+        <section class="card flex flex-col items-center gap-3 px-6 py-16 text-center">
+          <p>{{ t.noResults }}</p>
+          <button type="button" class="btn" (click)="clearFilters()">{{ t.clearFilters }}</button>
+        </section>
+      } @else {
       <section class="card flex flex-wrap gap-8 p-6">
         <div class="flex flex-[1_1_12rem] flex-col gap-5">
           <div>
@@ -95,9 +96,12 @@ import { WeeklyChart } from '../../shared/weekly-chart';
         </table>
       </section>
 
+      }
+
       <button type="button" class="btn-quiet self-start text-mute" [disabled]="!store.entries().length" (click)="remove()">
         {{ t.delete }}
       </button>
+      }
     </div>
   `,
 })
@@ -112,6 +116,10 @@ export class DashboardPage {
   protected readonly projects = computed(() =>
     [...new Set(this.store.entries().map((entry) => entry.project))].sort(),
   );
+  protected readonly projectOptions = computed(() => [
+    { value: '', label: this.preferences.text().allProjects },
+    ...this.projects().map((name) => ({ value: name, label: name, color: this.color(name) })),
+  ]);
   protected readonly filtered = computed(() =>
     filterEntries(this.store.entries(), {
       project: this.project(),
@@ -136,6 +144,12 @@ export class DashboardPage {
 
   protected color(project: string): string {
     return projectColor(this.store.entries(), project);
+  }
+
+  protected clearFilters(): void {
+    this.project.set('');
+    this.from.set('');
+    this.to.set('');
   }
 
   protected remove(): void {

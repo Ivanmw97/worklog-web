@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.2.0
+
+- Estados vacíos en el panel, el informe y el detalle de proyecto.
+- Importación con resumen previo, para añadir solo lo nuevo o reemplazar todo.
+- Ajustes: tema del sistema, datos de facturación y copia de seguridad.
+- Desplegable propio, botones segmentados y atajos de fecha.
+
 ## 0.1.1
 
 - Corregida la alineación de la columna de proyecto en la tabla del panel.

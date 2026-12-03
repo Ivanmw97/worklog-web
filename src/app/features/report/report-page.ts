@@ -3,16 +3,19 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { EntryStore } from '../../core/entry-store';
 import { Preferences } from '../../core/preferences';
-import { filterEntries } from '../../core/stats';
+import { MAX_LOGO_BYTES, readAsDataUrl } from '../../core/logo';
+import { filterEntries, projectColor } from '../../core/stats';
+import { EmptyState } from '../../shared/empty-state';
+import { PeriodFilter } from '../../shared/period-filter';
+import { Segmented } from '../../shared/segmented';
+import { Select } from '../../shared/select';
 import { ReportDocument } from './report-document';
 import { buildReport, formatHours } from './report-model';
-import { ReportOptions, persistOptions, restoreOptions } from './report-options';
-
-const MAX_LOGO_BYTES = 500_000;
+import { ReportOptions, persistOptions, restoreOptions } from '../../core/report-options';
 
 @Component({
   selector: 'app-report-page',
-  imports: [ReactiveFormsModule, ReportDocument],
+  imports: [ReactiveFormsModule, ReportDocument, EmptyState, Select, Segmented, PeriodFilter],
   host: { class: 'block' },
   styles: `
     .field {
@@ -32,8 +35,14 @@ const MAX_LOGO_BYTES = 500_000;
   `,
   template: `
     @let t = preferences.text();
+    @if (!projects().length) {
+      <div class="mx-auto flex max-w-3xl flex-col gap-4">
+        <h1>{{ t.report }}</h1>
+        <app-empty-state />
+      </div>
+    } @else {
     <div class="flex flex-col gap-8 xl:flex-row xl:items-start print:block">
-      <section class="flex flex-col gap-4 text-sm xl:w-80 xl:shrink-0 print:hidden">
+      <section class="flex flex-col gap-4 text-sm xl:w-96 xl:shrink-0 print:hidden">
         <h1>{{ t.report }}</h1>
         <div class="card flex gap-1 p-1">
           @for (kind of [true, false]; track kind) {
@@ -42,24 +51,11 @@ const MAX_LOGO_BYTES = 500_000;
             </button>
           }
         </div>
-        <label class="field">
+        <div class="field">
           {{ t.project }}
-          <select #projectSelect (change)="selected.set(projectSelect.value)">
-            @for (name of projects(); track name) {
-              <option [value]="name" [selected]="name === project()">{{ name }}</option>
-            }
-          </select>
-        </label>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="field">
-            {{ t.from }}
-            <input #fromInput type="date" (change)="from.set(fromInput.value)" />
-          </label>
-          <label class="field">
-            {{ t.to }}
-            <input #toInput type="date" (change)="to.set(toInput.value)" />
-          </label>
+          <app-select [label]="t.project" [options]="projectOptions()" [value]="project()" (valueChange)="selected.set($event)" />
         </div>
+        <app-period-filter [(from)]="from" [(to)]="to" />
         <div class="flex flex-wrap gap-1 border-b border-line">
           @for (item of tabs; track item) {
             <button type="button" class="min-h-11 px-2" [class.text-acc]="tab() === item" [class.font-semibold]="tab() === item" [attr.aria-pressed]="tab() === item" (click)="tab.set(item)">
@@ -71,13 +67,10 @@ const MAX_LOGO_BYTES = 500_000;
           @if (tab() === 'content') {
         <div class="grid gap-4">
           <label><input type="checkbox" formControlName="showCommits" /> {{ t.showCommits }}</label>
-          <label class="field">
+          <div class="field">
             {{ t.detail }}
-            <select formControlName="detail">
-              <option value="entries">{{ t.byEntry }}</option>
-              <option value="activities">{{ t.byActivity }}</option>
-            </select>
-          </label>
+            <app-segmented [label]="t.detail" [options]="[{ value: 'entries', label: t.byEntry }, { value: 'activities', label: t.byActivity }]" [value]="options().detail" (picked)="setDetail($event)" />
+          </div>
         </div>
           }
           @if (tab() === 'clientAmounts') {
@@ -96,13 +89,10 @@ const MAX_LOGO_BYTES = 500_000;
           }
           @if (tab() === 'appearance') {
         <div class="grid gap-4">
-          <label class="field">
+          <div class="field">
             {{ t.template }}
-            <select formControlName="template">
-              <option value="simple">{{ t.simple }}</option>
-              <option value="classic">{{ t.classic }}</option>
-            </select>
-          </label>
+            <app-segmented [label]="t.template" [options]="[{ value: 'simple', label: t.simple }, { value: 'classic', label: t.classic }]" [value]="options().template" (picked)="setTemplate($event)" />
+          </div>
           <label class="field">{{ t.color }} <input type="color" formControlName="color" /></label>
           <label><input type="checkbox" formControlName="showIssueDate" /> {{ t.showIssueDate }}</label>
           <label><input type="checkbox" formControlName="showRate" /> {{ t.showRate }}</label>
@@ -124,9 +114,17 @@ const MAX_LOGO_BYTES = 500_000;
         <button type="button" class="btn" [disabled]="!report().lines.length" (click)="print()">{{ t.print }}</button>
       </section>
       <div class="min-w-0 flex-1 overflow-x-auto print:overflow-visible">
-        <app-report-document class="mx-auto max-w-2xl" [report]="report()" [options]="options()" [project]="project()" [period]="period()" [rate]="preferences.rate()" />
+        @if (report().lines.length) {
+          <app-report-document class="mx-auto max-w-2xl" [report]="report()" [options]="options()" [project]="project()" [period]="period()" [rate]="preferences.rate()" />
+        } @else {
+          <section class="card flex flex-col items-center gap-3 px-6 py-16 text-center print:hidden">
+            <p>{{ t.noResults }}</p>
+            <button type="button" class="btn" (click)="clearDates()">{{ t.clearFilters }}</button>
+          </section>
+        }
       </div>
     </div>
+    }
   `,
 })
 export class ReportPage {
@@ -148,6 +146,13 @@ export class ReportPage {
 
   protected readonly projects = computed(() =>
     [...new Set(this.store.entries().map((entry) => entry.project))].sort(),
+  );
+  protected readonly projectOptions = computed(() =>
+    this.projects().map((name) => ({
+      value: name,
+      label: name,
+      color: projectColor(this.store.entries(), name),
+    })),
   );
   // Una proforma es de un solo proyecto, como en Worklog.
   protected readonly project = computed(() =>
@@ -180,6 +185,14 @@ export class ReportPage {
       .subscribe(() => persistOptions(this.form.getRawValue()));
   }
 
+  protected setDetail(value: string): void {
+    this.form.controls.detail.setValue(value as ReportOptions['detail']);
+  }
+
+  protected setTemplate(value: string): void {
+    this.form.controls.template.setValue(value as ReportOptions['template']);
+  }
+
   protected setRate(value: number): void {
     this.preferences.rate.set(value > 0 ? value : 0);
   }
@@ -194,9 +207,12 @@ export class ReportPage {
     if (this.logoTooBig()) {
       return;
     }
-    const reader = new FileReader();
-    reader.onload = () => this.form.controls.logo.setValue(String(reader.result));
-    reader.readAsDataURL(file);
+    void readAsDataUrl(file).then((logo) => this.form.controls.logo.setValue(logo));
+  }
+
+  protected clearDates(): void {
+    this.from.set('');
+    this.to.set('');
   }
 
   protected print(): void {

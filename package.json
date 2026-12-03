@@ -1,6 +1,6 @@
 {
   "name": "worklog-web",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -11,6 +11,8 @@
   "private": true,
   "packageManager": "npm@10.9.9",
   "dependencies": {
+    "@angular/aria": "^22.3.2",
+    "@angular/cdk": "^22.3.2",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",

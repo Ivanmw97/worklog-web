@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { Preferences } from '../../core/preferences';
 import { Report, formatHours } from './report-model';
-import { ReportOptions } from './report-options';
+import { ReportOptions } from '../../core/report-options';
 
 @Component({
   selector: 'app-report-document',
