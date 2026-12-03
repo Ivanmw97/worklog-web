@@ -84,7 +84,7 @@ import { WeeklyChart } from '../../shared/weekly-chart';
             @for (entry of rows(); track $index) {
               <tr class="border-t border-line align-top">
                 <td class="py-3 pr-3 whitespace-nowrap text-mute">{{ entry.date ?? '–' }}</td>
-                <td class="pr-3">
+                <td class="py-3 pr-3">
                   <a class="font-semibold hover:underline" [style.color]="color(entry.project)" [routerLink]="['/proyecto', entry.project]">{{ entry.project }}</a>
                 </td>
                 <td class="py-3 pr-3 break-words">{{ entry.description }}</td>
