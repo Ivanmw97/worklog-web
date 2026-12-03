@@ -5,7 +5,7 @@ import { EntryStore } from '../../core/entry-store';
 import { Preferences } from '../../core/preferences';
 import { filterEntries } from '../../core/stats';
 import { ReportDocument } from './report-document';
-import { buildReport } from './report-model';
+import { buildReport, formatHours } from './report-model';
 import { ReportOptions, persistOptions, restoreOptions } from './report-options';
 
 const MAX_LOGO_BYTES = 500_000;
@@ -13,52 +13,63 @@ const MAX_LOGO_BYTES = 500_000;
 @Component({
   selector: 'app-report-page',
   imports: [ReactiveFormsModule, ReportDocument],
+  host: { class: 'block' },
   styles: `
     .field {
       display: grid;
-      gap: 0.25rem;
+      gap: 0.35rem;
     }
     .field input:not([type='color']),
     .field select,
     .field textarea {
       width: 100%;
-      border: 1px solid #71717a80;
-      border-radius: 0.375rem;
-      padding: 0.4rem 0.6rem;
-      background: transparent;
-    }
-    option {
-      color: #18181b;
+      min-height: 2.75rem;
+      border: 1px solid var(--line);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.75rem;
+      background: var(--card);
     }
   `,
   template: `
     @let t = preferences.text();
-    <div class="mt-6 grid gap-3 text-sm sm:grid-cols-2 print:hidden">
-      <label class="field">
-        {{ t.project }}
-        <select #projectSelect (change)="selected.set(projectSelect.value)">
-          @for (name of projects(); track name) {
-            <option [value]="name" [selected]="name === project()">{{ name }}</option>
+    <div class="flex flex-col gap-8 xl:flex-row xl:items-start print:block">
+      <section class="flex flex-col gap-4 text-sm xl:w-80 xl:shrink-0 print:hidden">
+        <h1>{{ t.report }}</h1>
+        <div class="card flex gap-1 p-1">
+          @for (kind of [true, false]; track kind) {
+            <button type="button" class="btn-quiet flex-1" [class.bg-acc]="options().proforma === kind" [class.text-onacc]="options().proforma === kind" [attr.aria-pressed]="options().proforma === kind" (click)="form.controls.proforma.setValue(kind)">
+              {{ kind ? t.proforma : t.workReport }}
+            </button>
           }
-        </select>
-      </label>
-      <div class="grid grid-cols-2 gap-2">
+        </div>
         <label class="field">
-          {{ t.from }}
-          <input #fromInput type="date" (change)="from.set(fromInput.value)" />
+          {{ t.project }}
+          <select #projectSelect (change)="selected.set(projectSelect.value)">
+            @for (name of projects(); track name) {
+              <option [value]="name" [selected]="name === project()">{{ name }}</option>
+            }
+          </select>
         </label>
-        <label class="field">
-          {{ t.to }}
-          <input #toInput type="date" (change)="to.set(toInput.value)" />
-        </label>
-      </div>
-    </div>
-
-    <form [formGroup]="form" class="mt-3 grid gap-3 text-sm print:hidden">
-      <details open class="rounded-lg border border-zinc-500/30 p-3">
-        <summary class="cursor-pointer font-semibold">{{ t.content }}</summary>
-        <div class="mt-3 grid gap-3 sm:grid-cols-2">
-          <label><input type="checkbox" formControlName="proforma" /> {{ t.proforma }}</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="field">
+            {{ t.from }}
+            <input #fromInput type="date" (change)="from.set(fromInput.value)" />
+          </label>
+          <label class="field">
+            {{ t.to }}
+            <input #toInput type="date" (change)="to.set(toInput.value)" />
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-1 border-b border-line">
+          @for (item of tabs; track item) {
+            <button type="button" class="min-h-11 px-2" [class.text-acc]="tab() === item" [class.font-semibold]="tab() === item" [attr.aria-pressed]="tab() === item" (click)="tab.set(item)">
+              {{ t[item] }}
+            </button>
+          }
+        </div>
+        <form [formGroup]="form">
+          @if (tab() === 'content') {
+        <div class="grid gap-4">
           <label><input type="checkbox" formControlName="showCommits" /> {{ t.showCommits }}</label>
           <label class="field">
             {{ t.detail }}
@@ -68,10 +79,9 @@ const MAX_LOGO_BYTES = 500_000;
             </select>
           </label>
         </div>
-      </details>
-      <details class="rounded-lg border border-zinc-500/30 p-3">
-        <summary class="cursor-pointer font-semibold">{{ t.clientAmounts }}</summary>
-        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          }
+          @if (tab() === 'clientAmounts') {
+        <div class="grid gap-4">
           <label class="field">{{ t.sender }} <textarea rows="3" formControlName="issuer"></textarea></label>
           <label class="field">{{ t.client }} <textarea rows="3" formControlName="client"></textarea></label>
           <label class="field">
@@ -83,10 +93,9 @@ const MAX_LOGO_BYTES = 500_000;
             <label class="field">% <input type="number" min="0" step="0.01" formControlName="taxPercent" /></label>
           </div>
         </div>
-      </details>
-      <details class="rounded-lg border border-zinc-500/30 p-3">
-        <summary class="cursor-pointer font-semibold">{{ t.appearance }}</summary>
-        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          }
+          @if (tab() === 'appearance') {
+        <div class="grid gap-4">
           <label class="field">
             {{ t.template }}
             <select formControlName="template">
@@ -109,26 +118,15 @@ const MAX_LOGO_BYTES = 500_000;
             <p role="alert" class="text-red-500">{{ t.logoTooBig }}</p>
           }
         </div>
-      </details>
-    </form>
-
-    <button
-      type="button"
-      class="mt-4 rounded-md bg-indigo-600 px-4 py-2 text-white disabled:opacity-50 print:hidden"
-      [disabled]="!report().lines.length"
-      (click)="print()"
-    >
-      {{ t.print }}
-    </button>
-
-    <app-report-document
-      class="mt-4 print:mt-0"
-      [report]="report()"
-      [options]="options()"
-      [project]="project()"
-      [period]="period()"
-      [rate]="preferences.rate()"
-    />
+          }
+        </form>
+        <p class="text-lg font-semibold">{{ summary() }}</p>
+        <button type="button" class="btn" [disabled]="!report().lines.length" (click)="print()">{{ t.print }}</button>
+      </section>
+      <div class="min-w-0 flex-1 overflow-x-auto print:overflow-visible">
+        <app-report-document class="mx-auto max-w-2xl" [report]="report()" [options]="options()" [project]="project()" [period]="period()" [rate]="preferences.rate()" />
+      </div>
+    </div>
   `,
 })
 export class ReportPage {
@@ -139,6 +137,8 @@ export class ReportPage {
   protected readonly from = signal('');
   protected readonly to = signal('');
   protected readonly logoTooBig = signal(false);
+  protected readonly tabs = ['content', 'clientAmounts', 'appearance'] as const;
+  protected readonly tab = signal<'content' | 'clientAmounts' | 'appearance'>('content');
 
   private readonly changes = toSignal(this.form.valueChanges);
   protected readonly options = computed<ReportOptions>(() => {
@@ -167,6 +167,11 @@ export class ReportPage {
     const dates = this.entries().flatMap((entry) => entry.date ?? []).sort();
     const format = (date?: string) => (date ? date.split('-').reverse().join('/') : '…');
     return `${format(this.from() || dates[0])} – ${format(this.to() || dates.at(-1))}`;
+  });
+
+  protected readonly summary = computed(() => {
+    const { hours, total } = this.report();
+    return total === null ? formatHours(hours) : `${formatHours(hours)} · ${total.toFixed(2)} €`;
   });
 
   constructor() {

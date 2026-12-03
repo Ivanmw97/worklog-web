@@ -10,18 +10,24 @@ import { WeeklyChart } from '../../shared/weekly-chart';
   imports: [RouterLink, WeeklyChart],
   template: `
     @let t = preferences.text();
-    <a routerLink="/panel" class="mt-6 inline-block text-sm text-indigo-500">← {{ t.panel }}</a>
-    <h1 class="mt-2 text-2xl font-semibold">{{ name() }}</h1>
-    <p class="text-zinc-500">{{ t.total }}: {{ total().toFixed(2) }} h</p>
-    <app-weekly-chart class="mt-4" [entries]="entries()" />
-    <h2 class="mt-6 font-semibold">{{ t.commits }}</h2>
-    <ul class="mt-2 list-disc pl-5 text-sm">
-      @for (commit of commits(); track $index) {
-        <li class="break-words">{{ commit }}</li>
-      } @empty {
-        <li>{{ t.noCommits }}</li>
-      }
-    </ul>
+    <div class="mx-auto flex max-w-5xl flex-col gap-5">
+      <a routerLink="/panel" class="text-sm text-acc">← {{ t.panel }}</a>
+      <div>
+        <h1>{{ name() }}</h1>
+        <p class="text-mute">{{ t.total }}: {{ total().toFixed(2) }} h</p>
+      </div>
+      <section class="card p-6"><app-weekly-chart [entries]="entries()" /></section>
+      <section class="card p-6">
+        <h2 class="font-semibold">{{ t.commits }}</h2>
+        <ul class="mt-2 list-disc pl-5 text-sm">
+          @for (commit of commits(); track $index) {
+            <li class="py-1 break-words">{{ commit }}</li>
+          } @empty {
+            <li>{{ t.noCommits }}</li>
+          }
+        </ul>
+      </section>
+    </div>
   `,
 })
 export class ProjectPage {

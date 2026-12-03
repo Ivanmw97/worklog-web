@@ -1,5 +1,5 @@
 import { Entry } from './entry';
-import { filterEntries, monthHours, sumHours, weekStart, weeklySeries } from './stats';
+import { filterEntries, monthHours, projectHours, sumHours, weekStart, weeklySeries } from './stats';
 
 const entry = (date: string | null, hours: number, project = 'Demo'): Entry => ({
   date,
@@ -41,5 +41,12 @@ describe('stats', () => {
 
   it('returns no weeks without dates', () => {
     expect(weeklySeries([entry(null, 1)])).toEqual([]);
+  });
+
+  it('ranks projects and keeps their color when filtered', () => {
+    const [first, second] = projectHours(entries, entries);
+
+    expect([first.name, second.name]).toEqual(['Prueba', 'Demo']);
+    expect(projectHours([entries[2]], entries)[0].color).toBe(first.color);
   });
 });

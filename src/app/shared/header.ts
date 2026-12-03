@@ -1,40 +1,46 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { Preferences } from '../core/preferences';
 
 @Component({
   selector: 'app-header',
   imports: [RouterLink, RouterLinkActive],
-  host: { class: 'block print:hidden' },
+  host: { class: 'block shrink-0 md:w-56 print:hidden' },
   template: `
-    <header class="flex items-center justify-between border-b border-zinc-200 py-4 dark:border-zinc-800">
-      <a routerLink="/" class="font-semibold">Worklog <span class="text-indigo-500">Web</span></a>
-      <div class="flex gap-2">
-        <button
-          type="button"
-          class="rounded-md px-3 py-1 text-sm uppercase hover:bg-indigo-500/10"
-          [attr.aria-label]="preferences.text().language"
-          (click)="preferences.toggleLanguage()"
-        >
+    <div class="flex h-full flex-col gap-4 border-b border-line p-4 md:sticky md:top-0 md:h-screen md:border-r md:border-b-0 md:py-7">
+      <a routerLink="/" class="px-3 font-display text-xl font-bold">Worklog Web</a>
+      <nav class="flex flex-wrap gap-1 md:flex-col">
+        @for (item of items(); track item.path) {
+          <a
+            [routerLink]="item.path"
+            routerLinkActive="bg-acc! text-onacc! font-semibold"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="flex min-h-11 items-center rounded-lg px-3 text-mute"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+      <div class="flex gap-2 md:mt-auto">
+        <button type="button" class="control uppercase" [attr.aria-label]="preferences.text().language" (click)="preferences.toggleLanguage()">
           {{ preferences.language() }}
         </button>
-        <button
-          type="button"
-          class="rounded-md px-3 py-1 text-sm hover:bg-indigo-500/10"
-          [attr.aria-label]="preferences.text().theme"
-          (click)="preferences.toggleTheme()"
-        >
+        <button type="button" class="control" [attr.aria-label]="preferences.text().theme" (click)="preferences.toggleTheme()">
           ◐
         </button>
       </div>
-    </header>
-    <nav class="flex gap-4 pt-3 text-sm">
-      <a routerLink="/panel" routerLinkActive="text-indigo-500">{{ preferences.text().panel }}</a>
-      <a routerLink="/informe" routerLinkActive="text-indigo-500">{{ preferences.text().report }}</a>
-      <a routerLink="/ajustes" routerLinkActive="text-indigo-500">{{ preferences.text().settings }}</a>
-    </nav>
+    </div>
   `,
 })
 export class Header {
   protected readonly preferences = inject(Preferences);
+  protected readonly items = computed(() => {
+    const text = this.preferences.text();
+    return [
+      { path: '/panel', label: text.panel },
+      { path: '/informe', label: text.report },
+      { path: '/', label: text.import },
+      { path: '/ajustes', label: text.settings },
+    ];
+  });
 }

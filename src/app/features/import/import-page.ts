@@ -9,25 +9,27 @@ import { Preferences } from '../../core/preferences';
   selector: 'app-import-page',
   template: `
     @let t = preferences.text();
-    <section
-      (dragover)="$event.preventDefault()"
-      (drop)="onDrop($event)"
-      class="mt-8 rounded-xl border-2 border-dashed border-zinc-300 p-12 text-center dark:border-zinc-700">
-      <p class="mb-4 text-lg">{{ t.dropCsv }}</p>
-      <input #input type="file" accept=".csv,text/csv" hidden (change)="onSelect(input)" />
-      <button type="button" class="rounded-md bg-indigo-600 px-4 py-2 text-white" (click)="input.click()">
-        {{ t.chooseFile }}
-      </button>
-      <button type="button" class="ml-2 rounded-md px-4 py-2 text-indigo-500" (click)="loadDemo()">
-        {{ t.loadDemo }}
-      </button>
-    </section>
-    @if (error(); as failure) {
-      <p role="alert" class="mt-3 text-center text-sm text-red-500">
-        {{ failure.row ? t.invalidRow + ' ' + failure.row : t.readError }}
-      </p>
-    }
-    <p class="mt-3 text-center text-sm text-zinc-500">{{ t.privacy }}</p>
+    <div class="mx-auto flex max-w-3xl flex-col gap-4">
+      <h1>{{ t.import }}</h1>
+      <section
+        (dragover)="$event.preventDefault()"
+        (drop)="onDrop($event)"
+        class="card flex flex-col items-center gap-5 border-2 border-dashed px-6 py-20 text-center"
+      >
+        <p class="font-display text-2xl font-bold">{{ t.dropCsv }}</p>
+        <input #input type="file" accept=".csv,text/csv" hidden (change)="onSelect(input)" />
+        <div class="flex flex-wrap justify-center gap-2">
+          <button type="button" class="btn" (click)="input.click()">{{ t.chooseFile }}</button>
+          <button type="button" class="btn-quiet text-acc" (click)="loadDemo()">{{ t.loadDemo }}</button>
+        </div>
+        <p class="text-sm text-mute">{{ t.privacy }}</p>
+      </section>
+      @if (error(); as failure) {
+        <p role="alert" class="text-center text-sm text-red-500">
+          {{ failure.row ? t.invalidRow + ' ' + failure.row : t.readError }}
+        </p>
+      }
+    </div>
   `,
 })
 export class ImportPage {

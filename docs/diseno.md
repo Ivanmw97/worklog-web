@@ -12,3 +12,7 @@
 ## Informe
 - Editable con vista previa, siguiendo Worklog: plantillas Sencillo y Clásico, color, logo, cliente, impuestos y nota.
 - Favicon: el icono de Worklog.
+
+## Rediseño
+- Barra lateral, panel con total y barras por proyecto, informe a dos columnas.
+- Fuentes Bricolage Grotesque y Figtree, incluidas en local.

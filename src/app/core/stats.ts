@@ -11,6 +11,31 @@ export interface WeekHours {
   hours: number;
 }
 
+export interface ProjectHours {
+  name: string;
+  hours: number;
+  color: string;
+}
+
+const SERIES_COLORS = 6;
+
+// El color depende de todos los proyectos para que no cambie al filtrar.
+export function projectColor(all: Entry[], project: string): string {
+  const names = [...new Set(all.map((entry) => entry.project))].sort();
+  return `var(--series-${(Math.max(0, names.indexOf(project)) % SERIES_COLORS) + 1})`;
+}
+
+export function projectHours(entries: Entry[], all: Entry[]): ProjectHours[] {
+  const names = [...new Set(entries.map((entry) => entry.project))];
+  return names
+    .map((name) => ({
+      name,
+      hours: sumHours(entries.filter((entry) => entry.project === name)),
+      color: projectColor(all, name),
+    }))
+    .sort((a, b) => b.hours - a.hours);
+}
+
 export function filterEntries(entries: Entry[], { project, from, to }: Filters): Entry[] {
   return entries.filter((entry) => {
     if (project && entry.project !== project) {
