@@ -5,4 +5,6 @@
 - Español e inglés.
 - Pantallas v1: importar CSV y panel de horas.
 - Color de acento: índigo.
-- Pendiente: librería del gráfico.
+- Gráfico de barras propio, sin librería: últimas 8 semanas con datos.
+- Semana y mes: los últimos con datos.
+- Filas sin fecha: cuentan en el total, no al filtrar por fechas.
