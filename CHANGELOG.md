@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.2.2
+
+- Documentación al día con Worklog para Mac 0.2.0 y la cuenta opcional prevista.
+
 ## 0.2.1
 
 - Formato unificado con Prettier y scripts para aplicarlo y comprobarlo.

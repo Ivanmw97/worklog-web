@@ -7,7 +7,7 @@
 
 <p><a href="README.md">Español</a> &nbsp;·&nbsp; <b>English</b></p>
 
-<p><a href="#features">Features</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="#architecture">Architecture</a> &nbsp;·&nbsp; <a href="#development">Development</a> &nbsp;·&nbsp; <a href="LICENSE">License</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Version 0.2.1</a></p>
+<p><a href="#features">Features</a> &nbsp;·&nbsp; <a href="#privacy">Privacy</a> &nbsp;·&nbsp; <a href="#architecture">Architecture</a> &nbsp;·&nbsp; <a href="#development">Development</a> &nbsp;·&nbsp; <a href="LICENSE">License</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Version 0.2.2</a></p>
 
 <br>
 
@@ -15,7 +15,7 @@
 
 </div>
 
-Web companion to [Worklog](https://github.com/Ivanmw97/worklog-mac), the Mac app that suggests your hours from your commits.
+Web companion to [Worklog](https://github.com/Ivanmw97/worklog-mac), the Mac app that suggests your hours from your commits. Since version 0.2.0 the Mac app also proposes hours from your meetings; they arrive in the same CSV.
 
 ## Features
 
@@ -46,7 +46,7 @@ A pro forma is **not an invoice**.
 
 ## Privacy
 
-Your data stays in your browser.
+Today it works without an account and your data stays in your browser. An optional account is planned to sync with the Mac app, mobile and Windows; without it everything keeps working the same.
 
 - There is no backend: the CSV is read in the browser and is not uploaded anywhere.
 - Entries and settings are stored in `localStorage`, and you can export a backup from Settings.
