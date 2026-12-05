@@ -29,6 +29,10 @@ describe('report', () => {
   });
 
   it('formats hours like Worklog', () => {
-    expect([formatHours(0.75), formatHours(2), formatHours(1.5)]).toEqual(['45 min', '2 h', '1 h 30 min']);
+    expect([formatHours(0.75), formatHours(2), formatHours(1.5)]).toEqual([
+      '45 min',
+      '2 h',
+      '1 h 30 min',
+    ]);
   });
 });

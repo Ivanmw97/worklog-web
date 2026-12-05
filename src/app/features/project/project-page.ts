@@ -18,21 +18,21 @@ import { WeeklyChart } from '../../shared/weekly-chart';
           <a routerLink="/panel" class="btn">{{ t.backToPanel }}</a>
         </section>
       } @else {
-      <div>
-        <h1>{{ name() }}</h1>
-        <p class="text-mute">{{ t.total }}: {{ total().toFixed(2) }} h</p>
-      </div>
-      <section class="card p-6"><app-weekly-chart [entries]="entries()" /></section>
-      <section class="card p-6">
-        <h2 class="font-semibold">{{ t.commits }}</h2>
-        <ul class="mt-2 list-disc pl-5 text-sm">
-          @for (commit of commits(); track $index) {
-            <li class="py-1 break-words">{{ commit }}</li>
-          } @empty {
-            <li>{{ t.noCommits }}</li>
-          }
-        </ul>
-      </section>
+        <div>
+          <h1>{{ name() }}</h1>
+          <p class="text-mute">{{ t.total }}: {{ total().toFixed(2) }} h</p>
+        </div>
+        <section class="card p-6"><app-weekly-chart [entries]="entries()" /></section>
+        <section class="card p-6">
+          <h2 class="font-semibold">{{ t.commits }}</h2>
+          <ul class="mt-2 list-disc pl-5 text-sm">
+            @for (commit of commits(); track $index) {
+              <li class="py-1 wrap-break-word">{{ commit }}</li>
+            } @empty {
+              <li>{{ t.noCommits }}</li>
+            }
+          </ul>
+        </section>
       }
     </div>
   `,

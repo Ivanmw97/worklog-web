@@ -11,15 +11,33 @@ const PRESETS: Preset[] = ['all', 'thisMonth', 'lastMonth'];
   host: { class: 'flex flex-wrap items-center gap-2' },
   template: `
     @let t = preferences.text();
-    <app-segmented class="max-w-full" [label]="t.period" [options]="options()" [value]="selected()" (picked)="pick($event)" />
+    <app-segmented
+      class="max-w-full"
+      [label]="t.period"
+      [options]="options()"
+      [value]="selected()"
+      (picked)="pick($event)"
+    />
     @if (selected() === 'custom') {
       <label class="flex items-center gap-2">
         {{ t.from }}
-        <input #fromInput type="date" class="control" [value]="from()" (change)="from.set(fromInput.value)" />
+        <input
+          #fromInput
+          type="date"
+          class="control"
+          [value]="from()"
+          (change)="from.set(fromInput.value)"
+        />
       </label>
       <label class="flex items-center gap-2">
         {{ t.to }}
-        <input #toInput type="date" class="control" [value]="to()" (change)="to.set(toInput.value)" />
+        <input
+          #toInput
+          type="date"
+          class="control"
+          [value]="to()"
+          (change)="to.set(toInput.value)"
+        />
       </label>
     }
   `,

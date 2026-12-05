@@ -1,0 +1,26 @@
+{
+  "version": "0.2",
+  "language": "en,es",
+  "words": [
+    "activedescendant",
+    "bazel",
+    "bifurcarlos",
+    "cachés",
+    "claude",
+    "figtree",
+    "fontsource",
+    "IGIC",
+    "imprimible",
+    "Modulum",
+    "noopener",
+    "onacc",
+    "Rediseño",
+    "spanish",
+    "sublicenciarlo",
+    "tailwindcss",
+    "unguard",
+    "Westlund",
+    "worklog"
+  ],
+  "ignorePaths": ["package-lock.json", "dist", "node_modules", ".angular"]
+}
