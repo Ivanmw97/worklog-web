@@ -7,7 +7,7 @@
 
 <p><b>Español</b> &nbsp;·&nbsp; <a href="README.en.md">English</a></p>
 
-<p><a href="#funciones">Funciones</a> &nbsp;·&nbsp; <a href="#privacidad">Privacidad</a> &nbsp;·&nbsp; <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp; <a href="#desarrollo">Desarrollo</a> &nbsp;·&nbsp; <a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Versión 0.2.1</a></p>
+<p><a href="#funciones">Funciones</a> &nbsp;·&nbsp; <a href="#privacidad">Privacidad</a> &nbsp;·&nbsp; <a href="#arquitectura">Arquitectura</a> &nbsp;·&nbsp; <a href="#desarrollo">Desarrollo</a> &nbsp;·&nbsp; <a href="LICENSE">Licencia</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Versión 0.2.2</a></p>
 
 <br>
 
@@ -15,7 +15,7 @@
 
 </div>
 
-Complemento web de [Worklog](https://github.com/Ivanmw97/worklog-mac), la app de Mac que propone tus horas a partir de tus commits.
+Complemento web de [Worklog](https://github.com/Ivanmw97/worklog-mac), la app de Mac que propone tus horas a partir de tus commits y, desde la 0.2.0, también de tus reuniones. Esas horas llegan en el mismo CSV.
 
 ## Funciones
 
@@ -46,7 +46,7 @@ La proforma **no es una factura**.
 
 ## Privacidad
 
-Tus datos se quedan en tu navegador.
+Hoy funciona sin cuenta y tus datos se quedan en tu navegador. Está prevista una cuenta opcional para sincronizar con la app de Mac, el móvil y Windows; sin ella seguirá funcionando igual.
 
 - No hay backend: el CSV se lee en el propio navegador y no se sube a ningún sitio.
 - Las entradas y los ajustes se guardan en `localStorage`, y puedes exportar una copia desde Ajustes.
