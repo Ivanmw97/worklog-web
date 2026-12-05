@@ -4,7 +4,9 @@ import { defaultOptions } from './report-options';
 
 describe('backup', () => {
   it('restores what it saved', () => {
-    const backup = parseBackup(createBackup(demoEntries, 20, { ...defaultOptions, issuer: 'Demo' }));
+    const backup = parseBackup(
+      createBackup(demoEntries, 20, { ...defaultOptions, issuer: 'Demo' }),
+    );
 
     expect(backup.entries).toEqual(demoEntries);
     expect(backup.rate).toBe(20);

@@ -7,7 +7,9 @@ import { Preferences } from '../core/preferences';
   imports: [RouterLink, RouterLinkActive],
   host: { class: 'block shrink-0 md:w-56 print:hidden' },
   template: `
-    <div class="flex h-full flex-col gap-4 border-b border-line p-4 md:sticky md:top-0 md:h-screen md:border-r md:border-b-0 md:py-7">
+    <div
+      class="flex h-full flex-col gap-4 border-b border-line p-4 md:sticky md:top-0 md:h-screen md:border-r md:border-b-0 md:py-7"
+    >
       <a routerLink="/" class="px-3 font-display text-xl font-bold">Worklog Web</a>
       <nav class="flex flex-wrap gap-1 md:flex-col">
         @for (item of items(); track item.path) {
@@ -22,10 +24,20 @@ import { Preferences } from '../core/preferences';
         }
       </nav>
       <div class="flex gap-2 md:mt-auto">
-        <button type="button" class="control uppercase" [attr.aria-label]="preferences.text().language" (click)="preferences.toggleLanguage()">
+        <button
+          type="button"
+          class="control uppercase"
+          [attr.aria-label]="preferences.text().language"
+          (click)="preferences.toggleLanguage()"
+        >
           {{ preferences.language() }}
         </button>
-        <button type="button" class="control" [attr.aria-label]="preferences.text().theme" (click)="preferences.toggleTheme()">
+        <button
+          type="button"
+          class="control"
+          [attr.aria-label]="preferences.text().theme"
+          (click)="preferences.toggleTheme()"
+        >
           ◐
         </button>
       </div>

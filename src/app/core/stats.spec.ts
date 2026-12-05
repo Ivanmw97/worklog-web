@@ -1,5 +1,12 @@
 import { Entry } from './entry';
-import { filterEntries, monthHours, projectHours, sumHours, weekStart, weeklySeries } from './stats';
+import {
+  filterEntries,
+  monthHours,
+  projectHours,
+  sumHours,
+  weekStart,
+  weeklySeries,
+} from './stats';
 
 const entry = (date: string | null, hours: number, project = 'Demo'): Entry => ({
   date,

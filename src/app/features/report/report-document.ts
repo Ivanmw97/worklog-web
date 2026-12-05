@@ -6,7 +6,8 @@ import { ReportOptions } from '../../core/report-options';
 @Component({
   selector: 'app-report-document',
   host: {
-    class: 'block rounded-sm bg-white p-8 text-sm text-zinc-900 shadow-lg [print-color-adjust:exact] print:p-0 print:shadow-none',
+    class:
+      'block rounded-sm bg-white p-8 text-sm text-zinc-900 shadow-lg [print-color-adjust:exact] print:p-0 print:shadow-none',
   },
   template: `
     @let t = preferences.text();
@@ -17,7 +18,10 @@ import { ReportOptions } from '../../core/report-options';
         <h1 class="text-2xl font-bold">{{ o.proforma ? t.proforma : t.workReport }}</h1>
         @if (o.proforma) {
           @if (o.template === 'classic') {
-            <p class="mt-1 inline-block border px-2 text-xs font-bold uppercase" [style.border-color]="o.color">
+            <p
+              class="mt-1 inline-block border px-2 text-xs font-bold uppercase"
+              [style.border-color]="o.color"
+            >
               {{ t.notInvoice }}
             </p>
           } @else {
@@ -70,7 +74,7 @@ import { ReportOptions } from '../../core/report-options';
         @for (line of r.lines; track $index) {
           <tr class="break-inside-avoid border-b border-zinc-200 align-top">
             <td class="py-2 pr-3 whitespace-nowrap">{{ line.date ? day(line.date) : '' }}</td>
-            <td class="py-2 break-words">
+            <td class="py-2 wrap-break-word">
               {{ line.description }}
               @if (o.showCommits) {
                 @for (commit of line.commits; track $index) {
@@ -101,7 +105,9 @@ import { ReportOptions } from '../../core/report-options';
           <dt>{{ o.taxName }} ({{ o.taxPercent }} %)</dt>
           <dd>{{ money(r.tax) }}</dd>
         }
-        <dt class="text-lg font-bold" [style.color]="o.template === 'classic' ? o.color : null">{{ t.total }}</dt>
+        <dt class="text-lg font-bold" [style.color]="o.template === 'classic' ? o.color : null">
+          {{ t.total }}
+        </dt>
         <dd class="text-lg font-bold">{{ money(r.total) }}</dd>
       }
     </dl>

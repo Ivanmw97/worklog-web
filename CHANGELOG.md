@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.1
+
+- Formato unificado con Prettier y scripts para aplicarlo y comprobarlo.
+- Ortografía en español e inglés y ajustes de VS Code para quitar avisos.
+- Clases de Tailwind actualizadas a su forma actual.
+
 ## 0.2.0
 
 - Estados vacíos en el panel, el informe y el detalle de proyecto.

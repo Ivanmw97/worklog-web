@@ -25,15 +25,28 @@ import { sumHours } from '../../core/stats';
               </div>
             }
           </dl>
-          <p class="text-sm break-words">{{ file.projects }}</p>
+          <p class="text-sm wrap-break-word">{{ file.projects }}</p>
           <div class="flex flex-wrap gap-2">
             @if (store.entries().length) {
-              <button type="button" class="btn" [disabled]="!file.added" (click)="confirmImport('merge')">{{ t.addNew }} ({{ file.added }})</button>
-              <button type="button" class="control" (click)="confirmImport('replace')">{{ t.replace }}</button>
+              <button
+                type="button"
+                class="btn"
+                [disabled]="!file.added"
+                (click)="confirmImport('merge')"
+              >
+                {{ t.addNew }} ({{ file.added }})
+              </button>
+              <button type="button" class="control" (click)="confirmImport('replace')">
+                {{ t.replace }}
+              </button>
             } @else {
-              <button type="button" class="btn" (click)="confirmImport('replace')">{{ t.import }}</button>
+              <button type="button" class="btn" (click)="confirmImport('replace')">
+                {{ t.import }}
+              </button>
             }
-            <button type="button" class="btn-quiet text-mute" (click)="pending.set(null)">{{ t.cancel }}</button>
+            <button type="button" class="btn-quiet text-mute" (click)="pending.set(null)">
+              {{ t.cancel }}
+            </button>
           </div>
         </section>
       } @else {
@@ -48,7 +61,9 @@ import { sumHours } from '../../core/stats';
           <input #input type="file" accept=".csv,text/csv" hidden (change)="onSelect(input)" />
           <div class="flex flex-wrap justify-center gap-2">
             <button type="button" class="btn" (click)="input.click()">{{ t.chooseFile }}</button>
-            <button type="button" class="btn-quiet text-acc" (click)="loadDemo()">{{ t.loadDemo }}</button>
+            <button type="button" class="btn-quiet text-acc" (click)="loadDemo()">
+              {{ t.loadDemo }}
+            </button>
           </div>
           <p class="text-sm text-mute">{{ t.privacy }}</p>
         </section>

@@ -41,89 +41,172 @@ import { ReportOptions, persistOptions, restoreOptions } from '../../core/report
         <app-empty-state />
       </div>
     } @else {
-    <div class="flex flex-col gap-8 xl:flex-row xl:items-start print:block">
-      <section class="flex flex-col gap-4 text-sm xl:w-96 xl:shrink-0 print:hidden">
-        <h1>{{ t.report }}</h1>
-        <div class="card flex gap-1 p-1">
-          @for (kind of [true, false]; track kind) {
-            <button type="button" class="btn-quiet flex-1" [class.bg-acc]="options().proforma === kind" [class.text-onacc]="options().proforma === kind" [attr.aria-pressed]="options().proforma === kind" (click)="form.controls.proforma.setValue(kind)">
-              {{ kind ? t.proforma : t.workReport }}
-            </button>
-          }
-        </div>
-        <div class="field">
-          {{ t.project }}
-          <app-select [label]="t.project" [options]="projectOptions()" [value]="project()" (valueChange)="selected.set($event)" />
-        </div>
-        <app-period-filter [(from)]="from" [(to)]="to" />
-        <div class="flex flex-wrap gap-1 border-b border-line">
-          @for (item of tabs; track item) {
-            <button type="button" class="min-h-11 px-2" [class.text-acc]="tab() === item" [class.font-semibold]="tab() === item" [attr.aria-pressed]="tab() === item" (click)="tab.set(item)">
-              {{ t[item] }}
-            </button>
-          }
-        </div>
-        <form [formGroup]="form">
-          @if (tab() === 'content') {
-        <div class="grid gap-4">
-          <label><input type="checkbox" formControlName="showCommits" /> {{ t.showCommits }}</label>
+      <div class="flex flex-col gap-8 xl:flex-row xl:items-start print:block">
+        <section class="flex flex-col gap-4 text-sm xl:w-96 xl:shrink-0 print:hidden">
+          <h1>{{ t.report }}</h1>
+          <div class="card flex gap-1 p-1">
+            @for (kind of [true, false]; track kind) {
+              <button
+                type="button"
+                class="btn-quiet flex-1"
+                [class.bg-acc]="options().proforma === kind"
+                [class.text-onacc]="options().proforma === kind"
+                [attr.aria-pressed]="options().proforma === kind"
+                (click)="form.controls.proforma.setValue(kind)"
+              >
+                {{ kind ? t.proforma : t.workReport }}
+              </button>
+            }
+          </div>
           <div class="field">
-            {{ t.detail }}
-            <app-segmented [label]="t.detail" [options]="[{ value: 'entries', label: t.byEntry }, { value: 'activities', label: t.byActivity }]" [value]="options().detail" (picked)="setDetail($event)" />
+            {{ t.project }}
+            <app-select
+              [label]="t.project"
+              [options]="projectOptions()"
+              [value]="project()"
+              (valueChange)="selected.set($event)"
+            />
           </div>
-        </div>
-          }
-          @if (tab() === 'clientAmounts') {
-        <div class="grid gap-4">
-          <label class="field">{{ t.sender }} <textarea rows="3" formControlName="issuer"></textarea></label>
-          <label class="field">{{ t.client }} <textarea rows="3" formControlName="client"></textarea></label>
-          <label class="field">
-            {{ t.rateLabel }}
-            <input #rateInput type="number" min="0" step="0.01" [value]="preferences.rate()" (input)="setRate(rateInput.valueAsNumber)" />
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="field">{{ t.taxName }} <input formControlName="taxName" /></label>
-            <label class="field">% <input type="number" min="0" step="0.01" formControlName="taxPercent" /></label>
+          <app-period-filter [(from)]="from" [(to)]="to" />
+          <div class="flex flex-wrap gap-1 border-b border-line">
+            @for (item of tabs; track item) {
+              <button
+                type="button"
+                class="min-h-11 px-2"
+                [class.text-acc]="tab() === item"
+                [class.font-semibold]="tab() === item"
+                [attr.aria-pressed]="tab() === item"
+                (click)="tab.set(item)"
+              >
+                {{ t[item] }}
+              </button>
+            }
           </div>
+          <form [formGroup]="form">
+            @if (tab() === 'content') {
+              <div class="grid gap-4">
+                <label
+                  ><input type="checkbox" formControlName="showCommits" />
+                  {{ t.showCommits }}</label
+                >
+                <div class="field">
+                  {{ t.detail }}
+                  <app-segmented
+                    [label]="t.detail"
+                    [options]="[
+                      { value: 'entries', label: t.byEntry },
+                      { value: 'activities', label: t.byActivity },
+                    ]"
+                    [value]="options().detail"
+                    (picked)="setDetail($event)"
+                  />
+                </div>
+              </div>
+            }
+            @if (tab() === 'clientAmounts') {
+              <div class="grid gap-4">
+                <label class="field"
+                  >{{ t.sender }} <textarea rows="3" formControlName="issuer"></textarea>
+                </label>
+                <label class="field"
+                  >{{ t.client }} <textarea rows="3" formControlName="client"></textarea>
+                </label>
+                <label class="field">
+                  {{ t.rateLabel }}
+                  <input
+                    #rateInput
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    [value]="preferences.rate()"
+                    (input)="setRate(rateInput.valueAsNumber)"
+                  />
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="field">{{ t.taxName }} <input formControlName="taxName" /></label>
+                  <label class="field"
+                    >% <input type="number" min="0" step="0.01" formControlName="taxPercent"
+                  /></label>
+                </div>
+              </div>
+            }
+            @if (tab() === 'appearance') {
+              <div class="grid gap-4">
+                <div class="field">
+                  {{ t.template }}
+                  <app-segmented
+                    [label]="t.template"
+                    [options]="[
+                      { value: 'simple', label: t.simple },
+                      { value: 'classic', label: t.classic },
+                    ]"
+                    [value]="options().template"
+                    (picked)="setTemplate($event)"
+                  />
+                </div>
+                <label class="field"
+                  >{{ t.color }} <input type="color" formControlName="color"
+                /></label>
+                <label
+                  ><input type="checkbox" formControlName="showIssueDate" />
+                  {{ t.showIssueDate }}</label
+                >
+                <label><input type="checkbox" formControlName="showRate" /> {{ t.showRate }}</label>
+                <label
+                  ><input type="checkbox" formControlName="showAmounts" />
+                  {{ t.showAmounts }}</label
+                >
+                <label class="field"
+                  >{{ t.footnote }} <textarea rows="2" formControlName="footnote"></textarea>
+                </label>
+                <label class="field"
+                  >Logo
+                  <input
+                    #logoInput
+                    type="file"
+                    accept="image/png,image/jpeg"
+                    (change)="setLogo(logoInput)"
+                /></label>
+                @if (options().logo) {
+                  <button
+                    type="button"
+                    class="justify-self-start text-red-500"
+                    (click)="form.controls.logo.setValue('')"
+                  >
+                    {{ t.removeLogo }}
+                  </button>
+                }
+                @if (logoTooBig()) {
+                  <p role="alert" class="text-red-500">{{ t.logoTooBig }}</p>
+                }
+              </div>
+            }
+          </form>
+          <p class="text-lg font-semibold">{{ summary() }}</p>
+          <button type="button" class="btn" [disabled]="!report().lines.length" (click)="print()">
+            {{ t.print }}
+          </button>
+        </section>
+        <div class="min-w-0 flex-1 overflow-x-auto print:overflow-visible">
+          @if (report().lines.length) {
+            <app-report-document
+              class="mx-auto max-w-2xl"
+              [report]="report()"
+              [options]="options()"
+              [project]="project()"
+              [period]="period()"
+              [rate]="preferences.rate()"
+            />
+          } @else {
+            <section
+              class="card flex flex-col items-center gap-3 px-6 py-16 text-center print:hidden"
+            >
+              <p>{{ t.noResults }}</p>
+              <button type="button" class="btn" (click)="clearDates()">{{ t.clearFilters }}</button>
+            </section>
+          }
         </div>
-          }
-          @if (tab() === 'appearance') {
-        <div class="grid gap-4">
-          <div class="field">
-            {{ t.template }}
-            <app-segmented [label]="t.template" [options]="[{ value: 'simple', label: t.simple }, { value: 'classic', label: t.classic }]" [value]="options().template" (picked)="setTemplate($event)" />
-          </div>
-          <label class="field">{{ t.color }} <input type="color" formControlName="color" /></label>
-          <label><input type="checkbox" formControlName="showIssueDate" /> {{ t.showIssueDate }}</label>
-          <label><input type="checkbox" formControlName="showRate" /> {{ t.showRate }}</label>
-          <label><input type="checkbox" formControlName="showAmounts" /> {{ t.showAmounts }}</label>
-          <label class="field">{{ t.footnote }} <textarea rows="2" formControlName="footnote"></textarea></label>
-          <label class="field">Logo <input #logoInput type="file" accept="image/png,image/jpeg" (change)="setLogo(logoInput)" /></label>
-          @if (options().logo) {
-            <button type="button" class="justify-self-start text-red-500" (click)="form.controls.logo.setValue('')">
-              {{ t.removeLogo }}
-            </button>
-          }
-          @if (logoTooBig()) {
-            <p role="alert" class="text-red-500">{{ t.logoTooBig }}</p>
-          }
-        </div>
-          }
-        </form>
-        <p class="text-lg font-semibold">{{ summary() }}</p>
-        <button type="button" class="btn" [disabled]="!report().lines.length" (click)="print()">{{ t.print }}</button>
-      </section>
-      <div class="min-w-0 flex-1 overflow-x-auto print:overflow-visible">
-        @if (report().lines.length) {
-          <app-report-document class="mx-auto max-w-2xl" [report]="report()" [options]="options()" [project]="project()" [period]="period()" [rate]="preferences.rate()" />
-        } @else {
-          <section class="card flex flex-col items-center gap-3 px-6 py-16 text-center print:hidden">
-            <p>{{ t.noResults }}</p>
-            <button type="button" class="btn" (click)="clearDates()">{{ t.clearFilters }}</button>
-          </section>
-        }
       </div>
-    </div>
     }
   `,
 })
@@ -166,10 +249,17 @@ export class ReportPage {
     }),
   );
   protected readonly report = computed(() =>
-    buildReport(this.entries(), this.options().detail, this.preferences.rate(), this.options().taxPercent || 0),
+    buildReport(
+      this.entries(),
+      this.options().detail,
+      this.preferences.rate(),
+      this.options().taxPercent || 0,
+    ),
   );
   protected readonly period = computed(() => {
-    const dates = this.entries().flatMap((entry) => entry.date ?? []).sort();
+    const dates = this.entries()
+      .flatMap((entry) => entry.date ?? [])
+      .sort();
     const format = (date?: string) => (date ? date.split('-').reverse().join('/') : '…');
     return `${format(this.from() || dates[0])} – ${format(this.to() || dates.at(-1))}`;
   });

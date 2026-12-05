@@ -11,9 +11,15 @@ import { projectHours, weekStart, weeklySeries } from '../core/stats';
     <h2 class="sr-only">{{ preferences.text().weeklyHours }}</h2>
     <ol class="flex h-64 items-stretch gap-2">
       @for (week of series(); track week.start) {
-        <li class="flex min-w-0 flex-1 flex-col items-center justify-end gap-2 text-xs" [title]="week.start">
+        <li
+          class="flex min-w-0 flex-1 flex-col items-center justify-end gap-2 text-xs"
+          [title]="week.start"
+        >
           <span class="font-semibold">{{ week.hours ? week.hours.toFixed(1) : '' }}</span>
-          <div class="flex w-full max-w-14 flex-col-reverse overflow-hidden rounded-t-lg" [style.height.%]="(week.hours / peak()) * 78">
+          <div
+            class="flex w-full max-w-14 flex-col-reverse overflow-hidden rounded-t-lg"
+            [style.height.%]="(week.hours / peak()) * 78"
+          >
             @for (part of week.parts; track part.name) {
               <div [style.flex-grow]="part.hours" [style.background]="part.color"></div>
             }

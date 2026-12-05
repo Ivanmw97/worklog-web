@@ -18,7 +18,12 @@ export interface Report {
   total: number | null;
 }
 
-export function buildReport(entries: Entry[], detail: Detail, rate: number, taxPercent: number): Report {
+export function buildReport(
+  entries: Entry[],
+  detail: Detail,
+  rate: number,
+  taxPercent: number,
+): Report {
   const grouped = detail === 'activities' ? groupByActivity(entries) : sortByDate(entries);
   const lines = grouped.map((entry) => ({
     date: entry.date,
@@ -32,7 +37,13 @@ export function buildReport(entries: Entry[], detail: Detail, rate: number, taxP
   const subtotal = rate ? round(lines.reduce((sum, line) => sum + (line.amount ?? 0), 0)) : null;
   const tax = subtotal !== null && taxPercent ? round((subtotal * taxPercent) / 100) : null;
 
-  return { lines, hours, subtotal, tax, total: subtotal === null ? null : round(subtotal + (tax ?? 0)) };
+  return {
+    lines,
+    hours,
+    subtotal,
+    tax,
+    total: subtotal === null ? null : round(subtotal + (tax ?? 0)),
+  };
 }
 
 export function formatHours(hours: number): string {

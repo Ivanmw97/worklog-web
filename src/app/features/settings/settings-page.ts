@@ -6,7 +6,12 @@ import { createBackup, parseBackup } from '../../core/backup';
 import { EntryStore } from '../../core/entry-store';
 import { MAX_LOGO_BYTES, readAsDataUrl } from '../../core/logo';
 import { Preferences, Theme } from '../../core/preferences';
-import { ReportOptions, defaultOptions, persistOptions, restoreOptions } from '../../core/report-options';
+import {
+  ReportOptions,
+  defaultOptions,
+  persistOptions,
+  restoreOptions,
+} from '../../core/report-options';
 import { Language } from '../../core/translations';
 import { Segmented } from '../../shared/segmented';
 
@@ -22,11 +27,28 @@ import { Segmented } from '../../shared/segmented';
         <h2 class="font-display text-xl font-semibold">{{ t.general }}</h2>
         <div class="grid gap-1">
           {{ t.languageLabel }}
-          <app-segmented [label]="t.languageLabel" [options]="[{ value: 'es', label: 'Español' }, { value: 'en', label: 'English' }]" [value]="preferences.language()" (picked)="setLanguage($event)" />
+          <app-segmented
+            [label]="t.languageLabel"
+            [options]="[
+              { value: 'es', label: 'Español' },
+              { value: 'en', label: 'English' },
+            ]"
+            [value]="preferences.language()"
+            (picked)="setLanguage($event)"
+          />
         </div>
         <div class="grid gap-1">
           {{ t.themeLabel }}
-          <app-segmented [label]="t.themeLabel" [options]="[{ value: 'system', label: t.system }, { value: 'dark', label: t.dark }, { value: 'light', label: t.light }]" [value]="preferences.theme()" (picked)="setTheme($event)" />
+          <app-segmented
+            [label]="t.themeLabel"
+            [options]="[
+              { value: 'system', label: t.system },
+              { value: 'dark', label: t.dark },
+              { value: 'light', label: t.light },
+            ]"
+            [value]="preferences.theme()"
+            (picked)="setTheme($event)"
+          />
         </div>
         <label class="grid gap-1">
           {{ t.rateLabel }}
@@ -47,7 +69,13 @@ import { Segmented } from '../../shared/segmented';
           </label>
           <label class="grid gap-1">
             %
-            <input type="number" min="0" step="0.01" formControlName="taxPercent" class="control min-w-0" />
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              formControlName="taxPercent"
+              class="control min-w-0"
+            />
           </label>
         </div>
         <label class="grid gap-1">
@@ -55,18 +83,34 @@ import { Segmented } from '../../shared/segmented';
           <input #logo type="file" accept="image/png,image/jpeg" (change)="setLogo(logo)" />
         </label>
         @if (hasLogo()) {
-          <button type="button" class="btn-quiet justify-self-start text-red-500" (click)="removeLogo()">{{ t.removeLogo }}</button>
+          <button
+            type="button"
+            class="btn-quiet justify-self-start text-red-500"
+            (click)="removeLogo()"
+          >
+            {{ t.removeLogo }}
+          </button>
         }
       </form>
 
       <section class="card grid gap-4 p-6">
         <h2 class="font-display text-xl font-semibold">{{ t.yourData }}</h2>
         <p class="text-sm text-mute">{{ t.backupHint }}</p>
-        <input #backup type="file" accept=".json,application/json" hidden (change)="restore(backup)" />
+        <input
+          #backup
+          type="file"
+          accept=".json,application/json"
+          hidden
+          (change)="restore(backup)"
+        />
         <div class="flex flex-wrap gap-2">
           <button type="button" class="btn" (click)="download()">{{ t.exportBackup }}</button>
-          <button type="button" class="control" (click)="backup.click()">{{ t.restoreBackup }}</button>
-          <button type="button" class="btn-quiet text-red-500" (click)="removeAll()">{{ t.deleteAll }}</button>
+          <button type="button" class="control" (click)="backup.click()">
+            {{ t.restoreBackup }}
+          </button>
+          <button type="button" class="btn-quiet text-red-500" (click)="removeAll()">
+            {{ t.deleteAll }}
+          </button>
         </div>
         @if (message(); as key) {
           <p role="status" class="text-sm">{{ t[key] }}</p>
@@ -76,8 +120,20 @@ import { Segmented } from '../../shared/segmented';
       <section class="card grid gap-2 p-6">
         <h2 class="font-display text-xl font-semibold">{{ t.about }}</h2>
         <p>Worklog Web {{ version }}</p>
-        <a class="text-acc" href="https://github.com/Ivanmw97/worklog-web" target="_blank" rel="noopener">GitHub</a>
-        <a class="text-acc" href="https://github.com/Ivanmw97/worklog-mac" target="_blank" rel="noopener">{{ t.macApp }}</a>
+        <a
+          class="text-acc"
+          href="https://github.com/Ivanmw97/worklog-web"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >
+        <a
+          class="text-acc"
+          href="https://github.com/Ivanmw97/worklog-mac"
+          target="_blank"
+          rel="noopener"
+          >{{ t.macApp }}</a
+        >
       </section>
     </div>
   `,

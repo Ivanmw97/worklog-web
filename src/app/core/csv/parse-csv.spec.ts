@@ -22,7 +22,10 @@ describe('parseCsv', () => {
   });
 
   it('reads the English format without amount or date', () => {
-    const lines = ['"Date","Project","Description","Commits","Hours"', '"","Demo","a, b","","0.25"'];
+    const lines = [
+      '"Date","Project","Description","Commits","Hours"',
+      '"","Demo","a, b","","0.25"',
+    ];
 
     expect(parseCsv(csv(lines))).toEqual([
       { date: null, project: 'Demo', description: 'a, b', commits: [], hours: 0.25, amount: null },
